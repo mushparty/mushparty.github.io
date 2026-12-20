@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bem-vindo à Mush!</title>
+<meta name="description" content="Para festas infantis lúdicas e cheias de personalidade. Monte seu orçamento na hora.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mush Party">
+<meta property="og:title" content="Bem-vindo à Mush!">
+<meta property="og:description" content="Para festas infantis lúdicas e cheias de personalidade. Monte seu orçamento na hora.">
+<meta property="og:url" content="https://mushparty.github.io/">
+<meta property="og:image" content="https://mushparty.github.io/preview.jpg">
+<meta property="og:image:secure_url" content="https://mushparty.github.io/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Festa infantil ao ar livre com mesa de picnic e pula-pula branco da Mush Party">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffdfb;--soft:#f8eee9;--card:#fff;--ink:#4b3931;--mute:#86716a;--brand:#c77e5b;--brandInk:#a95f3e;--line:#ecdcd4;--ok:#3d7a55;--bad:#b4442c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;color:var(--brandInk)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--brand);background:var(--brand);color:#fff;font-weight:800;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.ghost{background:transparent;color:var(--brandInk)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+header img{height:40px;border-radius:6px}
+header nav{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:15px}
+header nav a{color:var(--ink);text-decoration:none}
+@media(max-width:640px){header nav{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(78vh,640px);background:var(--soft)}
+.hero .txt{padding:56px max(20px,calc((100vw - 1240px)/2 + 20px));padding-right:40px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{margin:0;max-width:30em;font-size:17px}
+.hero .pic{background:url(img/hero.jpg) center/cover no-repeat}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);padding:0;margin:4px 0 0;list-style:none}
+.facts li::before{content:"●";color:var(--brand);margin-right:7px;font-size:9px;vertical-align:2px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .pic{min-height:300px;order:-1}.hero .txt{padding:32px 20px}}
+</style>
+<header><div class="wrap">
+  <img src="img/logo.jpg" alt="Mush Party">
+  <nav><a href="#catalogo">Catálogo</a><a href="#como">Como trabalhamos</a><a href="#contato">Contato</a></nav>
+  <button class="btn" id="hdrCart" style="margin-left:auto">Meu pedido · <span id="hdrN">0</span></button>
+</div></header>
+
+<section class="hero">
+  <div class="txt">
+    <h1>Bem-vindo à Mush!</h1>
+    <p>Para festas infantis lúdicas e cheias de personalidade. Infláveis, móveis de vime, área kids e arara de princesas. Monte a festa, escolha a data e receba seu orçamento na hora.</p>
+    <div><a class="btn" href="#catalogo">Ver catálogo 2026</a></div>
+    <ul class="facts"><li>4h de festa a partir do horário do convite</li><li>Monitor incluso no pula-pula e na área kids</li><li>Frete calculado pelo CEP</li></ul>
+  </div>
+  <div class="pic" role="img" aria-label="Festa ao ar livre com mesa de picnic e pula-pula branco"></div>
+</section>
+
+<style>
+#catalogo{padding:56px 0 40px}
+.sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.sechead h2{font-size:clamp(34px,4.5vw,46px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chips button{flex:none;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%;background:var(--soft)}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:26px}
+.card .tag{font-size:12px;font-weight:800;color:var(--brandInk)}
+.card p{margin:0;font-size:14.5px;color:var(--mute)}
+.card ul{margin:0;padding-left:18px;font-size:14px}
+.card .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.price{font-weight:800;font-size:19px}
+.price small{font-weight:600;font-size:12px;color:var(--mute)}
+.qty{display:flex;align-items:center;border:1.5px solid var(--brand);border-radius:999px;overflow:hidden}
+.qty button{width:44px;height:42px;border:0;background:transparent;font-size:20px;color:var(--brandInk);font-weight:800}
+.qty span{min-width:26px;text-align:center;font-weight:800}
+.added{color:var(--ok);font-weight:800;font-size:14px}
+</style>
+<section id="catalogo"><div class="wrap">
+  <div class="sechead"><h2>Catálogo de locação 2026</h2><div class="chips" id="chips" role="toolbar" aria-label="Categorias"></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#como{background:var(--brand);color:#fff;padding:56px 0}
+#como h2{color:#fff;font-size:clamp(34px,4.5vw,46px);margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px}
+.steps div{border-top:2px solid rgba(255,255,255,.55);padding-top:12px}
+.steps b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.1;margin-bottom:6px}
+#contato{padding:44px 0 120px}
+#contato .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center}
+#contato a{color:var(--brandInk);font-weight:800}
+</style>
+<section id="como"><div class="wrap">
+  <h2>Como trabalhamos</h2>
+  <div class="steps">
+    <div><b>4 horas de festa</b>Valores para locação de 4h, a partir do horário do convite.</div>
+    <div><b>Montagem no dia</b>Montagem e desmontagem no mesmo dia do evento.</div>
+    <div><b>Monitor incluso</b>Na locação do pula-pula ou do espaço kids está incluso um monitor.</div>
+    <div><b>Frete</b>Cidade de São Paulo: R$ 100 para 1 item e R$ 350 para 2 ou mais. Outras cidades: a verificar.</div>
+    <div><b>30% + 70%</b>30% no fechamento do contrato e 70% até 2 dias antes do evento.</div>
+  </div>
+</div></section>
+<section id="contato"><div class="wrap">
+  <h2 style="font-size:36px">Fale com a Mush</h2>
+  <div>WhatsApp: <a href="https://wa.me/5511970719552" target="_blank" rel="noopener">(11) 97071-9552</a></div>
+  <div>E-mail: <a href="mailto:mushparty.sp@gmail.com">mushparty.sp@gmail.com</a></div>
+  <div>Instagram: <a href="https://www.instagram.com/mushparty/" target="_blank" rel="noopener">@mushparty</a></div>
+</div></section>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:var(--bg);transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar .wrap{display:flex;align-items:center;gap:14px;min-height:72px;padding-block:10px}
+.bar .t{flex:1;line-height:1.25}
+.bar .t b{font-size:19px}
+.bar .t small{display:block;opacity:.75;font-size:13px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(30,20,16,.5);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:min(760px,100%);max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 22px 28px}
+@media(min-width:800px){.ov{align-items:center}.sheet{border-radius:22px}}
+.sheet h2{font-size:34px}
+.shtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.prog{display:flex;gap:6px;margin:6px 0 18px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--brand)}
+.fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fs .full{grid-column:1/-1}
+@media(max-width:560px){.fs{grid-template-columns:1fr}}
+label.f{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}
+label.f input,label.f select,label.f textarea{font-size:16px;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+label.f textarea{min-height:84px;resize:vertical}
+label.f small{font-weight:400;color:var(--mute)}
+label.f small.ok{color:var(--ok);font-weight:700}
+label.f small.bad{color:var(--bad);font-weight:700}
+.err{color:var(--bad);font-size:14px;font-weight:700}
+.lines{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lines li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.lines .nm{flex:1}
+.lines .nm small{display:block;color:var(--mute);font-size:13px}
+.lines .rm{border:0;background:none;color:var(--brandInk);font-weight:700;font-size:13px;min-height:32px;padding:0}
+.tot{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:14px 0 0;font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.opt legend{font-weight:800;padding:0 6px}
+.opt label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px}
+.opt input[type=radio],.opt input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand)}
+.toys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:0 12px}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px}
+.note.bad{background:#fbe9e4;color:var(--bad);font-weight:700}
+.empty{padding:28px 0;text-align:center;color:var(--mute)}
+.accept{margin-top:20px;border:2px solid var(--brand);border-radius:18px;padding:18px 18px 20px;background:var(--soft)}
+.accept h3{font-size:28px;margin-bottom:10px}
+.accept ul{margin:0 0 14px;padding-left:20px;font-size:16px;display:grid;gap:6px}
+.accept label{display:flex;gap:14px;align-items:flex-start;font-size:17px;font-weight:800;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer}
+.accept input{width:28px;height:28px;flex:none;accent-color:var(--brand);margin:0}
+.big{width:100%;min-height:58px;font-size:18px;margin-top:14px}
+</style>
+<div class="bar" id="bar"><div class="wrap">
+  <div class="t"><b class="money" id="barTot">R$ 0</b> <span id="barN"></span><small id="barSub">+ frete calculado pelo CEP</small></div>
+  <button class="btn" id="barGo">Reservar data</button>
+</div></div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="sheet" id="sheet"></div></div>
+
+<style>
+.quote{background:#fff;color:#3f2f28;border:1px solid #ecdcd4;border-radius:16px;padding:24px;font-size:14.5px}
+.quote .qh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;border-bottom:2px solid #c77e5b;padding-bottom:14px;margin-bottom:14px}
+.quote .qh img{height:46px}
+.quote h3{color:#a95f3e;font-size:24px;margin:16px 0 6px}
+.quote table{width:100%;border-collapse:collapse}
+.quote td,.quote th{padding:7px 6px;border-bottom:1px solid #f0e4de;text-align:left;vertical-align:top}
+.quote th{font-size:12px;color:#86716a}
+.quote .r{text-align:right}
+.quote .kv{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:3px 12px}
+.quote .kv span:nth-child(odd){color:#86716a}
+.quote .st{display:inline-block;background:#f8eee9;color:#a95f3e;font-weight:800;border-radius:999px;padding:4px 12px;font-size:13px}
+.done{display:grid;gap:10px;margin:16px 0}
+.done .btn{width:100%}
+@media print{body>*:not(.ov){display:none!important}.ov{position:static;background:none;display:block}.sheet{max-height:none;overflow:visible;padding:0}.sheet>*:not(.quote){display:none!important}}
+</style>
+
+<script>
+{
+const API="https://script.google.com/macros/s/AKfycbwgLPlPmcV6_BpmODtqyb-gc7DbMl4kJPKAchcNDq63oxsJdHrSAXKgM0dFjJM8OP5nKg/exec";
+const WA="5511970719552", MAIL="mushparty.sp@gmail.com";
+const TOYS={g:["Cozinha","Sorveteria","Mercadinho","Feirinha","Triângulo de Pikler","Cabana"],m:["Churrasqueira","Cozinha de camping","Penteadeira","Mesa musical","Carrinho de vime","Berço de vime","Estação de ferramentas","Garagem de carros"],p:["Torre de cupcake","Avião de madeira","Helicóptero de madeira","Bonecas de pano","Caminhão cegonha de madeira"]};
+const CATS=[["all","Tudo"],["pac","Pacotes e combos"],["inf","Infláveis e piscinas"],["kids","Área kids"],["mob","Picnic e mobiliário"],["vime","Móveis de vime"],["ext","Diversão extra"]];
+/* res = brinquedos que o item ocupa (para não reservar o mesmo brinquedo duas vezes) */
+const P=[
+ {id:"picnic",cat:"pac",n:"Hora do Picnic",p:550,img:"picnic",d:"Mesa infantil em fibra natural com sete cadeiras em formato de laço e uma cadeira flor."},
+ {id:"brincar",cat:"pac",n:"Vamos Brincar!",tag:"Combo 4 · 2 monitores inclusos",p:2490,img:"brincar",d:"Pula-pula branquinho + piscina de bolinhas espumada + espaço kids clean + 2 monitores. Espaço kids montado sobre plataforma de EVA.",inc:["Pula-pula 3m × 3m × 3,25m (altura)","Piscina de bolinhas 1,5m × 1,20m"],color:true,res:["pula3","piscEsp","kids"]},
+ {id:"baby",cat:"pac",n:"Combo Baby de Soft Play",tag:"Monitor incluso",p:1690,img:"baby",d:"Perfeito para festas de crianças pequenas, com uma combinação divertida e segura de brinquedos.",inc:["Pula-pula mini (2m × 2m)","Piscina de bolinhas (1,40m × 1,20m)","Brinquedos espumados","1 monitor"],res:["mini","pisc","espumados"]},
+ {id:"c1",cat:"pac",n:"Combo 1",tag:"Monitor incluso",p:1490,img:"combo1",d:"Piscina de bolinhas + pula-pula 3m × 3m.",color:true,res:["pula3","pisc"]},
+ {id:"c2",cat:"pac",n:"Combo 2",tag:"Monitor incluso",p:1790,img:"combo2",d:"Espaço kids + piscina de bolinhas.",color:true,res:["kids","pisc"]},
+ {id:"c3",cat:"pac",n:"Combo 3",tag:"Monitor incluso",p:2030,img:"combo3",d:"Espaço kids + pula-pula 3m × 3m (sem piscina de bolinhas).",res:["kids","pula3"]},
+ {id:"pula",cat:"inf",n:"Pula-Pula Branco",tag:"Monitor incluso",p:980,img:"pula",d:"O castelo inflável branco que virou símbolo da Mush. Grande, lindo, neutro e irresistível para as crianças.",inc:["3m × 3m"],res:["pula3"]},
+ {id:"mini",cat:"inf",n:"Castelinho Mini",tag:"Monitor incluso",p:790,img:"mini",d:"Pula-pula branquinho menor, perfeito para festas pequenas, crianças menores e áreas internas.",inc:["2m × 2m"],res:["mini"]},
+ {id:"cake",cat:"inf",n:"Pula-Pula Cake Castle",tag:"Novo · monitor incluso",p:790,img:"cake",d:"Castelinho em formato de bolo de aniversário, de uma collab com a marca inglesa Meri Meri. Indicado para crianças menores.",inc:["2m × 2,9m (até a ponta do escorregador)"],res:["cake"]},
+ {id:"market",cat:"inf",n:"Pula-Pula Market",tag:"Novo · monitor incluso",p:1100,img:"market",d:"Delicado, com tons suaves e um escorregador que promete muitas risadas.",inc:["3m (largura) × 2,90m (profundidade) × 2,11m (altura)"],res:["market"]},
+ {id:"bubble",cat:"inf",n:"Bubble House Trampolim",tag:"Novo · monitor incluso",p:1600,img:"bubble",d:"Bubble de 3m de diâmetro onde os balões flutuam enquanto as crianças pulam. Divertida e surpreendente!",res:["bubble"]},
+ {id:"pisc",cat:"inf",n:"Piscina de Bolinhas",p:550,img:"piscina",d:"Design delicado que combina com a decoração. Consulte opções de cores.",inc:["1,40m × 1,20m"],color:true,res:["pisc"]},
+ {id:"esc",cat:"inf",n:"Piscina com Escorregador",p:680,img:"escorr",d:"Cores padrão branca e transparente, com opção de uma terceira cor (consulte).",inc:["1,80m × 1,40m"],color:true,res:["piscEsc"]},
+ {id:"petit",cat:"kids",n:"Área Kids Petit",tag:"Monitor incluso",p:1100,img:"petit",d:"Área de 9m², ideal para 2 a 5 crianças, com curadoria de 6 brinquedos. Acompanha mesinha redonda com 2 cadeirinhas de vime (laço e coelho).",toys:6,res:["kids"]},
+ {id:"completa",cat:"kids",n:"Área Kids Completa",tag:"Monitor incluso",p:1400,img:"completa",d:"Área de até 22m², com curadoria de 15 brinquedos. Acompanha mesinha redonda com 2 cadeirinhas de vime (laço e coelho).",toys:15,res:["kids"]},
+ {id:"arara",cat:"mob",n:"Arara Princesas",p:550,img:"arara",d:"Arara de fibra natural com capas e acessórios para o mundo do faz de conta. Deixa as fotos lindas!",v:[["Princesas · 10 capas (1 a 10 anos) + acessórios",550,"araraP"],["Frozen · 8 capas + acessórios",550,"araraF"]]},
+ {id:"cab",cat:"mob",n:"Cabideiro em fibra natural",p:210,img:"cabide",d:"Cabideiro sem fantasias."},
+ {id:"mesa",cat:"mob",n:"Mesa picnic infantil",p:260,img:"mesa",d:"Mesa picnic em fibra natural, tamanho infantil.",v:[["Só a mesa",260],["Mesa + 8 almofadas",390]]},
+ {id:"laco",cat:"mob",n:"Cadeira Laço infantil",p:35,unit:true,img:"picnic",d:"Cadeira em fibra natural, tamanho infantil. Valor por unidade."},
+ {id:"flor",cat:"mob",n:"Cadeira Flor infantil",p:65,unit:true,img:"flor",d:"Valor por unidade."},
+ {id:"esfera",cat:"vime",n:"Estante esfera",p:330,unit:true,img:"vimeEst",d:"Móvel de vime, alugado individualmente."},
+ {id:"estInf",cat:"vime",n:"Estante infantil",p:240,unit:true,img:"vime",d:"Móvel de vime, alugado individualmente."},
+ {id:"mrP",cat:"vime",n:"Mesa redonda P",p:90,unit:true,img:"vimeMesa",d:"Móvel de vime, alugado individualmente."},
+ {id:"mrM",cat:"vime",n:"Mesa redonda M",p:230,unit:true,img:"vimeMesa",d:"Móvel de vime, alugado individualmente."},
+ {id:"mrG",cat:"vime",n:"Mesa redonda G",p:330,unit:true,img:"vimeMesa",d:"Móvel de vime, alugado individualmente."},
+ {id:"arcos",cat:"vime",n:"Mesinha Arcos",p:110,unit:true,img:"vime",d:"Móvel de vime, alugado individualmente."},
+ {id:"quad",cat:"vime",n:"Mesinha quadrada",p:130,unit:true,img:"vime",d:"Móvel de vime, alugado individualmente."},
+ {id:"banq",cat:"vime",n:"Banquinho",p:70,unit:true,img:"vime",d:"Móvel de vime, alugado individualmente."},
+ {id:"maq",cat:"ext",n:"Máquina de Bolinhas Pula-pula",p:350,img:"maquina",d:"Toque nostálgico: o monitor organiza a brincadeira e distribui as fichas.",v:[["100 unidades",350],["200 unidades",500]],res:["maq"]},
+ {id:"pipoca",cat:"ext",n:"Pipoqueira Vintage",tag:"Novo",p:850,img:"pipoca",d:"Inspirada nos carrinhos de pipoca antigos. Acompanha dispenser de doces abastecido para 4h de evento.",res:["pipoca"]}
+];
+const RES_NOME={pula3:"Pula-pula 3m × 3m",mini:"Pula-pula mini",cake:"Cake Castle",market:"Pula-Pula Market",bubble:"Bubble House",pisc:"Piscina de bolinhas",piscEsp:"Piscina espumada",piscEsc:"Piscina com escorregador",kids:"Área kids",espumados:"Brinquedos espumados (soft play)",araraP:"Arara Princesas",araraF:"Arara Frozen",maq:"Máquina de bolinhas",pipoca:"Pipoqueira"};
+const byId=Object.fromEntries(P.map(x=>[x.id,x]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=n=>"R$ "+n.toLocaleString("pt-BR",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let cart=(store.get("mush2.cart")||[]).filter(l=>byId[l.id]);
+let info=store.get("mush2.info")||{};
+let cat="all", step=0, quote=null, dispo=null;
+
+const linePrice=l=>{const x=byId[l.id];const unit=x.v?x.v[l.vi||0][1]:x.p;return unit*(l.qty||1)};
+const total=()=>cart.reduce((s,l)=>s+linePrice(l),0);
+const qtyOf=id=>cart.filter(l=>l.id===id).reduce((s,l)=>s+(l.qty||1),0);
+const lineRes=l=>{const x=byId[l.id];if(x.v&&x.v[l.vi||0][2])return[x.v[l.vi||0][2]];return x.res||[]};
+const lineDesc=l=>{const x=byId[l.id],o=[];if(x.v)o.push(x.v[l.vi||0][0]);if(l.color)o.push("3ª cor: "+l.color);if(l.toys&&l.toys.length)o.push("Preferência de brinquedos: "+l.toys.join(", "));return o.join(" · ")};
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
+/* Frete: cidade de São Paulo = R$100 (1 item) ou R$350 (2+ itens). Outras cidades = a verificar (null) */
+const frete=(c=info.city,uf=info.uf)=>{if(!c)return undefined;if(norm(c)==="sao paulo"&&(!uf||norm(uf)==="sp"))return cart.length<=1?100:350;return null};
+const freteTxt=f=>f===undefined?"calculado pelo CEP":f===null?"a verificar (fora da cidade de SP)":brl(f);
+const save=()=>{store.set("mush2.cart",cart);store.set("mush2.info",info)};
+
+function renderChips(){$("#chips").innerHTML=CATS.map(([k,t])=>`<button data-c="${k}" aria-pressed="${k===cat}">${t}</button>`).join("")}
+function renderGrid(){
+ $("#grid").innerHTML=P.filter(x=>cat==="all"||x.cat===cat).map(x=>{
+  const q=qtyOf(x.id);
+  const from=x.v?Math.min(...x.v.map(v=>v[1])):x.p;
+  const pre=x.v&&x.v.some(v=>v[1]!==from)?"<small>a partir de </small>":"";
+  let act;
+  if(x.unit) act=q?`<div class="qty"><button data-dec="${x.id}" aria-label="Menos">−</button><span>${q}</span><button data-inc="${x.id}" aria-label="Mais">+</button></div>`:`<button class="btn" data-add="${x.id}">Adicionar</button>`;
+  else act=q?`<button class="btn ghost" data-dec="${x.id}">Remover</button>`:`<button class="btn" data-add="${x.id}">Adicionar</button>`;
+  return `<article class="card"><img src="img/${x.img}.jpg" alt="${esc(x.n)}" loading="lazy" width="720" height="540"><div class="bd">
+   ${x.tag?`<span class="tag">${x.tag}</span>`:""}<h3>${x.n}</h3><p>${x.d}</p>
+   ${x.inc?`<ul>${x.inc.map(i=>`<li>${i}</li>`).join("")}</ul>`:""}
+   ${q&&!x.unit?`<span class="added">✓ No pedido</span>`:""}
+   <div class="ft"><span class="price money">${pre}${brl(from)}${x.unit?"<small> /un</small>":""}</span>${act}</div></div></article>`}).join("");
+}
+function renderBar(){
+ const n=cart.reduce((s,l)=>s+(l.qty||1),0);
+ $("#hdrN").textContent=n; $("#barTot").textContent=brl(total());
+ $("#barN").textContent=n?`· ${n} ${n>1?"itens":"item"}`:"";
+ $("#barSub").textContent="+ frete "+freteTxt(frete());
+ $("#bar").classList.toggle("on",n>0);
+}
+function refresh(){save();renderGrid();renderBar();}
+
+function add(id){
+ const x=byId[id];
+ if(x.unit){const l=cart.find(l=>l.id===id);l?l.qty++:cart.push({id,qty:1});refresh();return}
+ if(qtyOf(id))return;
+ if(x.v||x.color||x.toys){configure(id);return}
+ cart.push({id,qty:1});refresh();
+}
+function dec(id){const i=cart.map(l=>l.id).lastIndexOf(id);if(i<0)return;const l=cart[i];if(l.qty>1)l.qty--;else cart.splice(i,1);refresh()}
+
+function open(html){$("#sheet").innerHTML=html;$("#ov").classList.add("on");document.body.style.overflow="hidden";const f=$("#sheet").querySelector("input,select,textarea,.btn");if(f)f.focus({preventScroll:true});$("#sheet").scrollTop=0}
+function close(){$("#ov").classList.remove("on");document.body.style.overflow=""}
+
+function configure(id){
+ const x=byId[id];
+ let h=`<div class="shtop"><h2 id="shTitle">${x.n}</h2><button class="x" data-close aria-label="Fechar">×</button></div><p style="margin:4px 0 0;color:var(--mute)">${x.d}</p><form id="cfg">`;
+ if(x.v) h+=`<fieldset class="opt"><legend>Escolha a opção</legend>${x.v.map((v,i)=>`<label><input type="radio" name="vi" value="${i}" ${i?"":"checked"}> ${v[0]} — <b class="money">${brl(v[1])}</b></label>`).join("")}</fieldset>`;
+ if(x.color) h+=`<label class="f" style="margin:12px 0">Terceira cor das bolinhas (opcional)<input name="color" maxlength="40" placeholder="Ex.: rosa claro"><small>Branca e transparente são padrão. A Mush confirma as cores disponíveis.</small></label>`;
+ if(x.toys){
+  h+=`<p class="note">A Mush faz a curadoria de <b>${x.toys} brinquedos</b>. Se quiser, marque até ${x.toys} preferidos (opcional).</p>`;
+  for(const [k,t] of [["g","Brinquedos grandes"],["m","Brinquedos médios"],["p","Brinquedos pequenos"]]) h+=`<fieldset class="opt"><legend>${t}</legend><div class="toys">${TOYS[k].map(n=>`<label><input type="checkbox" name="toy" value="${n}"> ${n}</label>`).join("")}</div></fieldset>`;
+ }
+ h+=`<div class="err" id="cfgErr" role="alert"></div><div class="nav"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn" id="cfgOk">Adicionar ao pedido · <span class="money">${brl(x.v?x.v[0][1]:x.p)}</span></button></div></form>`;
+ open(h);
+ const f=$("#cfg");
+ f.addEventListener("change",()=>{if(x.v)$("#cfgOk span").textContent=brl(x.v[+f.vi.value][1]);if(x.toys){const n=f.querySelectorAll("[name=toy]:checked").length;$("#cfgErr").textContent=n>x.toys?`Marque no máximo ${x.toys} brinquedos (${n} marcados).`:""}});
+ f.addEventListener("submit",e=>{
+  e.preventDefault();
+  const l={id,qty:1};
+  if(x.v) l.vi=+f.vi.value;
+  if(x.color&&f.color.value.trim()) l.color=f.color.value.trim();
+  if(x.toys){l.toys=[...f.querySelectorAll("[name=toy]:checked")].map(i=>i.value);if(l.toys.length>x.toys){$("#cfgErr").textContent=`Marque no máximo ${x.toys} brinquedos.`;return}}
+  cart.push(l);refresh();close();
+ });
+}
+
+/* ---------- API (Google Apps Script) ---------- */
+async function api(params,body){
+ const u=API+"?"+new URLSearchParams(params);
+ const r=await fetch(u,body?{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow"}:{redirect:"follow"});
+ const j=await r.json();if(j&&j.ok===false)throw new Error(j.erro||"Erro");return j;
+}
+
+/* ---------- datas ---------- */
+const todayISO=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parseD=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmtD=s=>parseD(s).toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+const fmtShort=d=>d.toLocaleDateString("pt-BR");
+const toMin=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
+const endTime=t=>{if(!t)return"";const e=(toMin(t)+240)%1440;return `${String(e/60|0).padStart(2,"0")}:${String(e%60).padStart(2,"0")}`};
+/* brinquedos do pedido que já estão em pedido CONFIRMADO no mesmo horário */
+function conflitos(){
+ if(!dispo||!info.time)return[];
+ const a=toMin(info.time),b=a+240,meus=new Set(cart.flatMap(lineRes)),out=new Set();
+ for(const c of dispo.confirmados||[]){const ca=toMin(c.ini),cb=ca+((toMin(c.fim)-ca+1440)%1440||240);if(a<cb&&ca<b)for(const r of c.res)if(meus.has(r))out.add(r)}
+ return [...out];
+}
+const itensEmConflito=rs=>cart.filter(l=>lineRes(l).some(r=>rs.includes(r))).map(l=>byId[l.id].n);
+
+const prog=()=>`<div class="prog">${[0,1,2,3].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;
+const top=t=>`<div class="shtop"><h2 id="shTitle">${t}</h2><button class="x" data-close aria-label="Fechar">×</button></div>`;
+const F=(k,label,attrs="",hint="",cls="")=>`<label class="f ${cls}">${label}<input name="${k}" id="f_${k}" value="${esc(info[k]||"")}" ${attrs}><small id="h_${k}">${hint}</small></label>`;
+
+function stepCart(){
+ step=0;
+ if(!cart.length){open(top("Seu pedido")+`<p class="empty">Seu pedido está vazio. Escolha os itens no catálogo.</p><div class="nav"><span></span><button class="btn" data-close>Ver catálogo</button></div>`);return}
+ const fr=frete();
+ open(top("Seu pedido")+prog()+`<ul class="lines">${cart.map((l,i)=>{const x=byId[l.id];return `<li><div class="nm"><b>${x.n}</b>${l.qty>1?` × ${l.qty}`:""}<small>${esc(lineDesc(l))}</small><button class="rm" data-rm="${i}">Remover</button></div><span class="money">${brl(linePrice(l))}</span></li>`}).join("")}</ul>
+ <div class="tot"><span>Itens</span><span class="money">${brl(total())}</span><span>Frete</span><span>${freteTxt(fr)}</span></div>
+ <div class="nav"><button class="btn ghost" data-close>Adicionar mais itens</button><button class="btn" data-go="1">Escolher data e local</button></div>`);
+}
+
+function stepEvent(){
+ step=1;
+ const min=new Date();min.setDate(min.getDate()+1);
+ open(top("Data e local da festa")+prog()+`<form id="fm" class="fs" novalidate>
+  ${F("date","Data da festa *",`type="date" required min="${todayISO(min)}"`)}
+  ${F("time","Horário do convite *",`type="time" required`,`Locação de 4h a partir deste horário${info.time?` (até ${endTime(info.time)})`:""}.`)}
+  <div class="full" id="dispoBox" aria-live="polite"></div>
+  ${F("cep","CEP *",`required inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="00000-000"`,"Preenchemos o endereço pelo CEP.")}
+  ${F("city","Cidade *",`required autocomplete="address-level2"`)}
+  ${F("street","Rua / avenida *",`required autocomplete="address-line1"`,"","full")}
+  ${F("num","Número *",`required inputmode="numeric" maxlength="10"`)}
+  ${F("comp","Complemento",`maxlength="60" placeholder="Apto, bloco, casa…"`)}
+  ${F("bairro","Bairro *",`required maxlength="60"`)}
+  ${F("uf","Estado *",`required maxlength="2" autocomplete="address-level1"`)}
+  <label class="f">Tipo de local<select name="place">${["","Casa","Condomínio / salão de festas","Buffet","Sítio / chácara","Outro"].map(o=>`<option ${info.place===o?"selected":""} value="${o}">${o||"Selecione"}</option>`).join("")}</select></label>
+  <label class="f">Área<select name="area">${["","Externa","Interna","Coberta"].map(o=>`<option ${info.area===o?"selected":""} value="${o}">${o||"Selecione"}</option>`).join("")}</select></label>
+  ${F("kidName","Nome do aniversariante",`maxlength="60"`)}
+  ${F("kidAge","Idade que vai completar",`type="number" min="0" max="18" inputmode="numeric"`)}
+  ${F("kids","Nº aproximado de crianças",`type="number" min="1" max="300" inputmode="numeric"`)}
+  ${F("theme","Tema da festa",`maxlength="60"`)}
+  <div class="note full" id="freteBox"></div>
+  <div class="err full" id="fmErr" role="alert"></div>
+  <div class="nav full"><button type="button" class="btn ghost" data-go="0">Voltar</button><button class="btn" id="fmOk">Continuar</button></div></form>`);
+ const f=$("#fm");
+ const showFrete=()=>{const fr=frete(f.city.value,f.uf.value);$("#freteBox").innerHTML=fr===undefined?"Frete: informe o CEP para calcular.":fr===null?"<b>Frete: a verificar.</b> Fora da cidade de São Paulo, a Mush calcula e confirma com você.":`<b>Frete: ${brl(fr)}</b> (cidade de São Paulo, ${cart.length<=1?"1 item":cart.length+" itens"}).`};
+ const showDispo=()=>{
+  const box=$("#dispoBox");box.innerHTML="";
+  if(!f.date.value)return;
+  if(!dispo||dispo.date!==f.date.value){box.innerHTML=`<p class="note">Consultando a agenda da Mush…</p>`;return}
+  if(dispo.erro){box.innerHTML=`<p class="note">Não consegui consultar a agenda agora. Pode continuar: a Mush confirma a disponibilidade.</p>`;return}
+  if(dispo.bloqueada){box.innerHTML=`<p class="note bad">Esta data não está disponível. Escolha outra data.</p>`;return}
+  info.time=f.time.value;const c=conflitos();
+  if(c.length){box.innerHTML=`<p class="note bad">Neste horário já há reserva confirmada para: ${esc(itensEmConflito(c).join(", "))}. Escolha outro horário ou data, ou remova esses itens do pedido.</p>`;return}
+  box.innerHTML=`<p class="note" style="color:var(--ok);font-weight:700">✓ ${f.time.value?"Itens disponíveis neste horário":"Data disponível"} na agenda da Mush${dispo.pendentes?` · ${dispo.pendentes} pré-reserva${dispo.pendentes>1?"s":""} em análise neste dia`:""}.</p>`;
+ };
+ const loadDispo=async()=>{
+  const d=f.date.value;if(!d)return;showDispo();
+  try{const j=await api({action:"disponibilidade",date:d});dispo={...j,date:d}}catch(e){dispo={date:d,erro:true}}
+  if(f.date.value===d)showDispo();
+ };
+ f.date.addEventListener("change",loadDispo);
+ f.time.addEventListener("change",()=>{$("#h_time").textContent=`Locação de 4h a partir deste horário${f.time.value?` (até ${endTime(f.time.value)})`:""}.`;showDispo()});
+ const cepLook=async()=>{
+  const v=f.cep.value.replace(/\D/g,"");const h=$("#h_cep");
+  if(v.length!==8){h.className="";h.textContent="Preenchemos o endereço pelo CEP.";return}
+  h.className="";h.textContent="Buscando endereço…";
+  try{
+   const r=await fetch(`https://viacep.com.br/ws/${v}/json/`);const j=await r.json();
+   if(j.erro)throw 0;
+   f.street.value=j.logradouro||f.street.value;f.bairro.value=j.bairro||f.bairro.value;f.city.value=j.localidade||"";f.uf.value=j.uf||"";
+   h.className="ok";h.textContent=`✓ ${j.localidade}/${j.uf}`;showFrete();(j.logradouro?f.num:f.street).focus();
+  }catch(e){h.className="bad";h.textContent="CEP não encontrado. Preencha o endereço manualmente."}
+ };
+ f.cep.addEventListener("input",()=>{let v=f.cep.value.replace(/\D/g,"").slice(0,8);if(v.length>5)v=v.slice(0,5)+"-"+v.slice(5);f.cep.value=v;if(v.length===9)cepLook()});
+ f.city.addEventListener("input",showFrete);f.uf.addEventListener("input",showFrete);
+ showFrete();if(f.date.value)loadDispo();
+ f.addEventListener("submit",e=>{e.preventDefault();
+  const d=Object.fromEntries(new FormData(f));Object.assign(info,d);info.uf=(info.uf||"").toUpperCase();save();renderBar();
+  let m="";
+  if(!d.date)m="Informe a data da festa.";else if(d.date<todayISO(min))m="Escolha uma data a partir de amanhã.";
+  else if(!d.time)m="Informe o horário do convite.";
+  else if(dispo&&dispo.date===d.date&&dispo.bloqueada)m="Esta data não está disponível. Escolha outra.";
+  else if(conflitos().length)m="Alguns itens já estão reservados neste horário. Veja o aviso acima.";
+  else if(d.cep.replace(/\D/g,"").length!==8)m="Informe um CEP com 8 dígitos.";
+  else if(!d.street.trim()||!d.num.trim()||!d.bairro.trim()||!d.city.trim()||!d.uf.trim())m="Complete o endereço: rua, número, bairro, cidade e estado.";
+  if(m){$("#fmErr").textContent=m;return}
+  stepClient();
+ });
+}
+function stepClient(){
+ step=2;
+ open(top("Seus dados")+prog()+`<form id="fc" class="fs" novalidate>
+  ${F("name","Nome completo *",`required autocomplete="name" maxlength="80"`,"","full")}
+  ${F("phone","WhatsApp *",`required type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"`)}
+  ${F("email","E-mail *",`required type="email" autocomplete="email"`,"Você recebe a cópia do orçamento aqui.")}
+  <label class="f full">Observações<textarea name="obs" maxlength="600" placeholder="Ex.: acesso por escada, horário de montagem, cores da decoração, precisa de mais de 4h">${esc(info.obs||"")}</textarea></label>
+  <div class="err full" id="fcErr" role="alert"></div>
+  <div class="nav full"><button type="button" class="btn ghost" data-go="1">Voltar</button><button class="btn">Ver orçamento</button></div></form>`);
+ const f=$("#fc");
+ f.phone.addEventListener("input",()=>{let v=f.phone.value.replace(/\D/g,"").slice(0,11);if(v.length>2)v=`(${v.slice(0,2)}) `+v.slice(2);if(v.length>10)v=v.slice(0,10)+"-"+v.slice(10);f.phone.value=v});
+ f.addEventListener("submit",e=>{e.preventDefault();
+  const d=Object.fromEntries(new FormData(f));Object.assign(info,d);save();
+  let m="";
+  if(d.name.trim().length<3)m="Informe seu nome completo.";
+  else if(d.phone.replace(/\D/g,"").length<10)m="Informe um WhatsApp com DDD.";
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()))m="Informe um e-mail válido.";
+  if(m){$("#fcErr").textContent=m;return}
+  buildQuote();stepReview();
+ });
+}
+const addrTxt=i=>`${i.street}, ${i.num}${i.comp?" – "+i.comp:""} · ${i.bairro} · ${i.city}/${i.uf} · CEP ${i.cep}`;
+function buildQuote(){
+ const now=new Date();
+ const ev=parseD(info.date);const due=new Date(ev);due.setDate(due.getDate()-2);
+ const sub=total(),fr=frete();const tot=sub+(fr||0);
+ quote={id:null,issued:now,lines:cart.map(l=>({n:byId[l.id].n,qty:l.qty||1,desc:lineDesc(l),unit:linePrice(l)/(l.qty||1),tot:linePrice(l)})),sub,frete:fr,total:tot,sinal:Math.round(tot*30)/100,rest:Math.round(tot*70)/100,due,info:{...info}};
+}
+function quoteHTML(q){
+ const i=q.info;
+ const kv=a=>`<div class="kv">${a.filter(r=>r[1]).map(r=>`<span>${r[0]}</span><span>${esc(r[1])}</span>`).join("")}</div>`;
+ return `<div class="quote"><div class="qh"><img src="img/logo.jpg" alt="Mush Party"><div style="text-align:right"><b style="font-size:17px">${q.id?"Orçamento "+q.id:"Prévia do orçamento"}</b><br>${q.issued.toLocaleDateString("pt-BR")} às ${q.issued.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}<br><span class="st">${q.id?"Pré-reserva · aguardando confirmação da Mush":"Ainda não enviado"}</span></div></div>
+ <h3>Festa</h3>${kv([["Data",fmtD(i.date)],["Horário",`${i.time} às ${endTime(i.time)} (4h de locação)`],["Endereço",addrTxt(i)],["Local",[i.place,i.area].filter(Boolean).join(" · ")],["Aniversariante",[i.kidName,i.kidAge?i.kidAge+" anos":""].filter(Boolean).join(", ")],["Crianças",i.kids],["Tema",i.theme]])}
+ <h3>Cliente</h3>${kv([["Nome",i.name],["WhatsApp",i.phone],["E-mail",i.email],["Observações",i.obs]])}
+ <h3>Itens</h3><table><thead><tr><th>Item</th><th class="r">Qtd</th><th class="r">Valor</th></tr></thead><tbody>
+ ${q.lines.map(l=>`<tr><td><b>${esc(l.n)}</b>${l.desc?`<br><small style="color:#86716a">${esc(l.desc)}</small>`:""}</td><td class="r">${l.qty}${l.qty>1?`<br><small style="color:#86716a">${brl(l.unit)}/un</small>`:""}</td><td class="r money">${brl(l.tot)}</td></tr>`).join("")}
+ <tr><td colspan="2">Subtotal dos itens</td><td class="r money">${brl(q.sub)}</td></tr>
+ <tr><td colspan="2">Frete</td><td class="r money">${q.frete==null?"a verificar":brl(q.frete)}</td></tr>
+ <tr><td colspan="2"><b>Total${q.frete==null?" (sem frete)":""}</b></td><td class="r money"><b style="font-size:17px">${brl(q.total)}</b></td></tr></tbody></table>
+ <h3>Pagamento</h3>${kv([["Sinal (30%)",`${brl(q.sinal)} no fechamento do contrato`],["Saldo (70%)",`${brl(q.rest)} até ${fmtShort(q.due)} (2 dias antes)`]].concat(q.frete==null?[["Frete","A Mush informa o valor; ele entra no total final"]]:[]))}
+ <p style="font-size:12.5px;color:#86716a;margin:16px 0 0">Valores para locação de 4h de festa, a partir do horário do convite. Montagem e desmontagem no mesmo dia. Na locação do pula-pula ou espaço kids está incluso um monitor. A data só fica garantida após a confirmação da Mush Party e o pagamento do sinal. Contato: (11) 97071-9552 · ${MAIL} · @mushparty</p></div>`;
+}
+function stepReview(){
+ step=3;
+ const q=quote;
+ open(top("Revise e envie")+prog()+quoteHTML(q)+`
+ <div class="accept">
+  <h3>Antes de enviar</h3>
+  <ul>
+   <li>Este é um <b>pedido de pré-reserva</b>. A data fica garantida só depois que a Mush confirmar e você pagar o sinal de 30% (<b class="money">${brl(q.sinal)}</b>).</li>
+   <li>O saldo de 70% (<b class="money">${brl(q.rest)}</b>) é pago até <b>${fmtShort(q.due)}</b>.</li>
+   <li>Frete: <b>${q.frete==null?"a verificar — a Mush informa o valor":brl(q.frete)}</b>.</li>
+   <li>Você vai receber uma cópia deste orçamento no e-mail <b>${esc(q.info.email)}</b>.</li>
+  </ul>
+  <label for="agree"><input type="checkbox" id="agree"> <span>Li o orçamento e as condições acima e quero enviar meu pedido para a Mush.</span></label>
+  <div class="err" id="sendErr" role="alert" style="margin-top:10px"></div>
+  <button class="btn big" id="send" disabled>Enviar pedido para a Mush</button>
+ </div>
+ <div class="nav"><button class="btn ghost" data-go="2">Voltar e corrigir</button></div>`);
+ $("#agree").addEventListener("change",e=>{$("#send").disabled=!e.target.checked});
+ $("#send").addEventListener("click",async()=>{
+  const b=$("#send");b.disabled=true;b.textContent="Enviando…";$("#sendErr").textContent="";
+  try{const r=await api({action:"pedido"},{cart,info});quote.id=r.id;if(r.frete!==undefined){quote.frete=r.frete}stepDone()}
+  catch(err){b.disabled=false;b.textContent="Tentar enviar de novo";$("#sendErr").textContent=(err&&err.message&&err.message!=="Failed to fetch"?err.message:"Não foi possível enviar agora. Verifique a internet e tente de novo.")+" Se continuar, fale com a Mush no WhatsApp (11) 97071-9552."}
+ });
+}
+function notifText(q){
+ const i=q.info;
+ return [`Olá, Mush! Acabei de enviar o pedido ${q.id} pelo site.`,`Festa: ${fmtD(i.date)}, ${i.time} às ${endTime(i.time)}`,`Nome: ${i.name}`].join("\n");
+}
+function stepDone(){
+ const q=quote;
+ const wa=`https://wa.me/${WA}?text=${encodeURIComponent(notifText(q))}`;
+ const hist=store.get("mush2.quotes")||[];hist.unshift({id:q.id,date:q.info.date,total:q.total,at:Date.now()});store.set("mush2.quotes",hist.slice(0,20));
+ open(top("Pedido enviado! 🍄")+`<p style="margin:0 0 4px;font-size:17px">Recebemos seu pedido <b>${q.id}</b>. A Mush já foi avisada e a pré-reserva está na agenda. Enviamos uma cópia para <b>${esc(q.info.email)}</b> — confira também a caixa de spam.</p>
+  <div class="done">
+   <button class="btn" id="prB">Salvar ou imprimir minha via (PDF)</button>
+   <a class="btn ghost" href="${wa}" target="_blank" rel="noopener">Falar com a Mush no WhatsApp</a>
+  </div>${quoteHTML(q)}
+  <div class="nav"><button class="btn ghost" id="newB">Começar novo pedido</button><button class="btn" data-close>Fechar</button></div>`);
+ $("#prB").onclick=()=>{try{window.print()}catch(e){}};
+ $("#newB").onclick=()=>{cart=[];quote=null;refresh();close()};
+ cart=[];save();renderBar();renderGrid();
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button,[data-close]");if(!b)return;
+ const d=b.dataset;
+ if(d.c){cat=d.c;renderChips();renderGrid()}
+ else if(d.add)add(d.add);
+ else if(d.inc)add(d.inc);
+ else if(d.dec)dec(d.dec);
+ else if(d.rm){cart.splice(+d.rm,1);refresh();stepCart()}
+ else if(d.go)[stepCart,stepEvent,stepClient][+d.go]();
+ else if("close" in d)close();
+ else if(b.id==="barGo"||b.id==="hdrCart")stepCart();
+});
+$("#ov").addEventListener("click",e=>{if(e.target.id==="ov")close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ov").classList.contains("on"))close()});
+renderChips();refresh();
+}
+</script>
+</body>
+</html>
